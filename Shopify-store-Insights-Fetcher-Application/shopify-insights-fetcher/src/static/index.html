@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Shopify Insights Fetcher - Demo UI</title>
+  <style>
+    body{font-family: Arial, sans-serif; margin:40px}
+    input, button{padding:8px; margin:4px}
+    textarea{width:100%;height:300px}
+  </style>
+</head>
+<body>
+  <h2>Shopify Insights Fetcher — Demo UI</h2>
+  <p>Enter a Shopify store URL (including https://) and press an action.</p>
+  <input id="url" placeholder="https://memy.co.in" style="width:60%" />
+  <button onclick="fetchInsights()">Fetch (no save)</button>
+  <button onclick="fetchAndSave()">Fetch & Save</button>
+  <button onclick="getSaved()">Get Saved</button>
+  <button onclick="getCompetitors()">Find Competitors</button>
+  <h3>Response</h3>
+  <textarea id="out"></textarea>
+
+  <script>
+    const out = document.getElementById('out')
+    const urlInput = document.getElementById('url')
+
+    async function call(path, method='GET'){
+      const url = path + '?website_url=' + encodeURIComponent(urlInput.value)
+      const res = await fetch(url, {method})
+      const txt = await res.text()
+      out.value = txt
+    }
+
+    function fetchInsights(){ call('/fetch-insights') }
+    function fetchAndSave(){ call('/fetch-and-save', 'POST') }
+    function getSaved(){ call('/saved') }
+    function getCompetitors(){ call('/competitors') }
+  </script>
+</body>
+</html>

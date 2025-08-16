@@ -1,0 +1,7 @@
+FastAPI
+uvicorn
+beautifulsoup4
+requests
+pydantic
+mysql-connector-python
+pytest

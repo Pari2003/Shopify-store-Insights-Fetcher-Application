@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Shopify Insights Fetcher",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fetch Insights",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/fetch-insights?website_url={{website_url}}",
+          "host": ["http://localhost:8000"],
+          "path": ["fetch-insights"],
+          "query": [{"key":"website_url","value":"{{website_url}}"}]
+        }
+      }
+    },
+    {
+      "name": "Fetch and Save",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/fetch-and-save?website_url={{website_url}}",
+          "host": ["http://localhost:8000"],
+          "path": ["fetch-and-save"],
+          "query": [{"key":"website_url","value":"{{website_url}}"}]
+        }
+      }
+    },
+    {
+      "name": "Get Saved",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/saved?website_url={{website_url}}",
+          "host": ["http://localhost:8000"],
+          "path": ["saved"],
+          "query": [{"key":"website_url","value":"{{website_url}}"}]
+        }
+      }
+    },
+    {
+      "name": "Find Competitors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/competitors?website_url={{website_url}}",
+          "host": ["http://localhost:8000"],
+          "path": ["competitors"],
+          "query": [{"key":"website_url","value":"{{website_url}}"}]
+        }
+      }
+    }
+  ]
+}
